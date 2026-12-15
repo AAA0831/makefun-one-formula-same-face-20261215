@@ -1,3 +1,4 @@
+# One Formula, Same Face: reusable face/style/light locks (entry <=1000 chars).
 from pathlib import Path
 
 TEXT = """SAME FACE:Yuna Lin,24,original.Locks verbatim;paraphrase=new face.
@@ -6,6 +7,14 @@ LIGHT:"front-cam beauty-filter realism,grain,soft-focus;key 30deg camera-left,52
 USE:[FACE]+[LIGHT]+{scene}+{chin down,eyes to lens}+{white ribbed knit}+{arm-length 35mm};slots only,same seed/ref.NEG:other face,heavy makeup,bad hands,text
 SCENES:1 Cafe,iced latte,mole+aegyosal+coral lips.2 Night awning,tucking hair back,blush across nose,same key.3 Mirror selfie,shy half-smile,wispy strands,same palette.
 CHECK:mole?eyes?blush?lips?hair part?key/5200K?palette creep?hands?REJECT if mole/eyes wrong or 2+ fail;re-roll,never edit locks for drift.Swap FACE=reuse any character."""
-Path("/output").mkdir(parents=True, exist_ok=True)
-Path("/output/entry.txt").write_text(TEXT, encoding="utf-8")
-print(TEXT)
+
+
+def main() -> None:
+    out = Path("/output/entry.txt")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(TEXT, encoding="utf-8")
+    print(TEXT)
+
+
+if __name__ == "__main__":
+    main()
